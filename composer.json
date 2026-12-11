@@ -43,7 +43,10 @@
                 "name": "fas fa-screwdriver-wrench",
                 "backgroundColor": "#0f766e",
                 "color": "#fff"
-            }
+            },
+            "optional-dependencies": [
+                "flarum/tags"
+            ]
         }
     },
     "require-dev": {

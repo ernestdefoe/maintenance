@@ -23,6 +23,8 @@ return [
         ->post('/maintenance/migrate', 'maintenance.migrate', Controller\RunMigrationsController::class)
         ->post('/maintenance/assets', 'maintenance.assets', Controller\PublishAssetsController::class),
 
+    // tags:recount only means something with flarum/tags.
+    (new Extend\Conditional())->whenExtensionEnabled('flarum-tags', fn () => [
     (new Extend\Console())
         ->command(RecountTagsCommand::class)
         /*
@@ -38,6 +40,7 @@ return [
         ->schedule(RecountTagsCommand::class, function (Event $event) {
             $event->dailyAt('03:20')->withoutOverlapping();
         }),
+    ]),
 
     /*
      * Keep post rendering alive across a cache clear.

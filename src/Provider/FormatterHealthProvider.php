@@ -8,6 +8,7 @@ namespace ErnestDefoe\Maintenance\Provider;
 
 use ErnestDefoe\Maintenance\Formatter\SelfHealingFormatter;
 use Flarum\Foundation\AbstractServiceProvider;
+use Psr\Log\LoggerInterface;
 
 /**
  * Swap Flarum's formatter for one that repairs a stale renderer cache instead
@@ -86,7 +87,7 @@ class FormatterHealthProvider extends AbstractServiceProvider
                 }
             }
 
-            $healing = new SelfHealingFormatter($cache, $cacheDir, $borrow('config'));
+            $healing = new SelfHealingFormatter($cache, $cacheDir, $borrow('config'), $this->container->make(LoggerInterface::class));
 
             // Carry the pipeline over to the replacement.
             $target = new \ReflectionObject($healing);

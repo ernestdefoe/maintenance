@@ -7,7 +7,8 @@
 namespace ErnestDefoe\Maintenance\Formatter;
 
 use Flarum\Formatter\Formatter;
-use Illuminate\Container\Container;
+use Illuminate\Contracts\Cache\Repository;
+use Flarum\Foundation\Config;
 use Psr\Log\LoggerInterface;
 use s9e\TextFormatter\Renderer;
 
@@ -45,6 +46,15 @@ use s9e\TextFormatter\Renderer;
  */
 class SelfHealingFormatter extends Formatter
 {
+    public function __construct(
+        Repository $cache,
+        string $cacheDir,
+        ?Config $config,
+        protected LoggerInterface $logger,
+    ) {
+        parent::__construct($cache, $cacheDir, $config);
+    }
+
     protected function getRenderer(): Renderer
     {
         try {
@@ -63,7 +73,7 @@ class SelfHealingFormatter extends Formatter
 
             // Recovered, but say so: a heal on every request means something
             // keeps deleting storage/formatter behind the cache's back.
-            Container::getInstance()->make(LoggerInterface::class)->warning(
+            $this->logger->warning(
                 '[ernestdefoe/maintenance] Stale formatter cache rebuilt: its generated renderer class was missing.',
                 ['exception' => $e]
             );

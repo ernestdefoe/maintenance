@@ -70,4 +70,23 @@ class RecountTagsTest extends ConsoleTestCase
         $this->assertSame('All tag counts are already correct.', $output);
         $this->assertSame([1 => 2, 2 => 1, 3 => 1], $this->counts());
     }
+
+    #[Test]
+    public function without_tags_the_command_is_not_registered()
+    {
+        $this->extension('ernestdefoe-maintenance');
+
+        $this->assertFalse($this->console()->has('tags:recount'));
+    }
+
+    #[Test]
+    public function the_formatter_is_the_self_healing_one()
+    {
+        $this->extension('ernestdefoe-maintenance');
+        $this->console();
+
+        $formatter = $this->app()->getContainer()->make('flarum.formatter');
+        $this->assertInstanceOf(\ErnestDefoe\Maintenance\Formatter\SelfHealingFormatter::class, $formatter);
+        $this->assertSame('<t>hi</t>', $formatter->parse('hi'));
+    }
 }

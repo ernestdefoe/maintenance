@@ -7,8 +7,8 @@
 namespace ErnestDefoe\Maintenance\Formatter;
 
 use Flarum\Formatter\Formatter;
-use Illuminate\Contracts\Cache\Repository;
 use Flarum\Foundation\Config;
+use Illuminate\Contracts\Cache\Repository;
 use Psr\Log\LoggerInterface;
 use s9e\TextFormatter\Renderer;
 

@@ -25,9 +25,9 @@ return [
 
     // tags:recount only means something with flarum/tags.
     (new Extend\Conditional())->whenExtensionEnabled('flarum-tags', fn () => [
-    (new Extend\Console())
-        ->command(RecountTagsCommand::class)
-        /*
+        (new Extend\Console())
+            ->command(RecountTagsCommand::class)
+            /*
          * Nightly, because tags.discussion_count is an incremental counter that
          * never self-heals: flarum/tags adds and subtracts deltas on domain
          * events, so anything that tags a discussion another way — an import, a
@@ -37,9 +37,9 @@ return [
          * 03:20 rather than on the hour: the hour is where every other
          * scheduled job on a forum already piles up.
          */
-        ->schedule(RecountTagsCommand::class, function (Event $event) {
-            $event->dailyAt('03:20')->withoutOverlapping();
-        }),
+            ->schedule(RecountTagsCommand::class, function (Event $event) {
+                $event->dailyAt('03:20')->withoutOverlapping();
+            }),
     ]),
 
     /*

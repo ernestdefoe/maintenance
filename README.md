@@ -32,7 +32,7 @@ php flarum extension:enable ernestdefoe-maintenance
 php flarum cache:clear
 ```
 
-Enabling runs its migrations; you can enable **Maintenance** in the admin panel instead of with the command.
+You can enable **Maintenance** in the admin panel instead of with the command.
 
 ## Updating
 

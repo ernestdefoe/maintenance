@@ -28,10 +28,11 @@ None. It adds the two tools to the dashboard and that's all there is to it.
 
 ```bash
 composer require ernestdefoe/maintenance
+php flarum extension:enable ernestdefoe-maintenance
 php flarum cache:clear
 ```
 
-Then enable **Maintenance** in the admin panel.
+Enabling runs its migrations; you can enable **Maintenance** in the admin panel instead of with the command.
 
 ## Updating
 
